@@ -89,10 +89,9 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
 </section>
 <h2 id="projectsTitle"></h2>
 <div id="projects"></div>
-
 <footer>
 <div id="builtWith"></div>
-<div>BUILD OS v1.0.1</div>
+<div>BUILD OS v1.0.2</div>
 <div>100 Days of Building</div>
 </footer>
 </main>
@@ -106,8 +105,8 @@ date:"2026.11.30",
 name:"LIFE OS",
 version:"v1.1.3",
 slug:"life-os",
-en:"A personal operating system for daily tasks and life management.",
-ja:"毎日のタスクと生活を管理するパーソナルOS。"
+en:"Personal task and life management",
+ja:"日常生活・タスク管理"
 },
 {
 day:2,
@@ -115,17 +114,17 @@ date:"2026.12.01",
 name:"SUBSCRIPTION OS",
 version:"v1.0.1",
 slug:"subscription-os",
-en:"Manage subscriptions and recurring expenses in one place.",
-ja:"サブスクリプションと毎月の固定費を一元管理。"
+en:"Subscription and recurring expense management",
+ja:"サブスクリプション・固定費管理"
 },
 {
 day:3,
 date:"2026.12.02",
 name:"BUILD OS",
-version:"v1.0.1",
+version:"v1.0.2",
 slug:"build-os",
-en:"A portfolio of projects built during 100 Days of Building.",
-ja:"100日間の開発成果物をまとめたポートフォリオ。"
+en:"My 100 Days of Building portfolio",
+ja:"100日間の開発ポートフォリオ"
 }
 ];
 let lang=localStorage.getItem("build-os-lang")||"en";
@@ -142,6 +141,7 @@ theme=theme==="dark"?"light":"dark";
 localStorage.setItem("build-os-theme",theme);
 render();
 }
+
 function render(){
 const jp=lang==="ja";
 document.documentElement.lang=lang;
@@ -162,9 +162,9 @@ document.getElementById("day").textContent=String(day).padStart(2,"0");
 document.getElementById("count").textContent=String(projects.length).padStart(2,"0");
 document.getElementById("percent").textContent=day+"%";
 document.getElementById("fill").style.width=day+"%";
-document.getElementById("dayLabel").textContent=jp?"現在の日数":"Current day";
+document.getElementById("dayLabel").textContent=jp?"日数":"Day";
 document.getElementById("countLabel").textContent=jp?"公開済み":"Published";
-document.getElementById("progressLabel").textContent=jp?"日数進捗":"Progress";
+document.getElementById("progressLabel").textContent=jp?"進捗率":"Progress";
 document.getElementById("projectsTitle").textContent=jp?"成果物一覧":"Projects";
 document.getElementById("projects").innerHTML=projects.map(p=>`
 <article class="card">
@@ -176,7 +176,7 @@ document.getElementById("projects").innerHTML=projects.map(p=>`
 <small>${p.version}</small>
 <p>${jp?p.ja:p.en}</p>
 <div class="links">
-<a class="btn" href="${base+p.slug}/" target="_blank" rel="noopener noreferrer">${jp?"アプリを開く":"Open app"} ↗</a>
+<a class="btn" href="${base+p.slug}/" target="_blank" rel="noopener noreferrer">${jp?"アプリを開く":"Open App"} ↗</a>
 <a class="btn" href="${repo+p.slug}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 </div>
 </article>
