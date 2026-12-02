@@ -1,0 +1,200 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1421">
+<title>BUILD OS</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--bg:#0c1421;
+--card:#162235;
+--text:#eef4ff;
+--sub:#a9b8ce;
+--line:#2c3c52;
+--accent:#60a5fa
+}
+body.light{
+--bg:#f1f5f9;
+--card:#fff;
+--text:#172033;
+--sub:#526176;
+--line:#dbe3ec;
+--accent:#2563eb
+}
+body{
+margin:0;background:var(--bg);
+color:var(--text);
+font:16px system-ui,sans-serif
+}
+main{max-width:600px;margin:auto;padding:24px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{margin:0;font-size:32px;letter-spacing:2px}
+h2{font-size:20px;margin:24px 0 14px}
+h3{font-size:21px;margin:10px 0}
+p,small{color:var(--sub)}
+p{line-height:1.6}
+button,a.btn{
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+border-radius:9px;
+padding:10px 12px;
+font:inherit;
+text-decoration:none;
+cursor:pointer
+}
+.controls{display:flex;gap:6px}
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px;
+margin:14px 0
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.num{font-size:30px;font-weight:750}
+.label{font-size:12px;color:var(--sub)}
+.bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden}
+.fill{height:100%;background:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.day{color:var(--accent);font-weight:700;letter-spacing:1px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-height:1.8}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<h1>BUILD OS</h1>
+<small>Build. Learn. Repeat.</small>
+</div>
+<div class="controls">
+<button id="lang" onclick="toggleLang()">JP</button>
+<button id="theme" onclick="toggleTheme()" aria-label="Change theme">☀</button>
+</div>
+</header>
+
+<section class="card">
+<small>100 DAYS OF BUILDING</small>
+<div class="stats">
+<div><div class="num" id="day"></div><div class="label" id="dayLabel"></div></div>
+<div><div class="num" id="count"></div><div class="label" id="countLabel"></div></div>
+<div><div class="num" id="percent"></div><div class="label" id="progressLabel"></div></div>
+</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<p style="margin-bottom:0;font-size:13px">2026.11.30 — 2027.03.09</p>
+</section>
+
+<h2 id="projectsTitle"></h2>
+<div id="projects"></div>
+
+<footer>
+<div id="builtWith"></div>
+<div>BUILD OS v1.0</div>
+<div>100 Days of Building</div>
+</footer>
+</main>
+<script>
+const base="https://masa-builds-ai.github.io/";
+const repo="https://github.com/masa-builds-ai/";
+
+const projects=[
+{
+day:1,
+date:"2026.11.30",
+name:"LIFE OS",
+version:"v1.1.1",
+slug:"life-os",
+en:"A personal operating system for daily tasks and life management.",
+ja:"毎日のタスクと生活を管理するパーソナルOS。"
+},
+{
+day:2,
+date:"2026.12.01",
+name:"SUBSCRIPTION OS",
+version:"v1.0.1",
+slug:"subscription-os",
+en:"Manage subscriptions and recurring expenses in one place.",
+ja:"サブスクリプションと毎月の固定費を一元管理。"
+},
+{
+day:3,
+date:"2026.12.02",
+name:"BUILD OS",
+version:"v1.0",
+slug:"build-os",
+en:"A portfolio of projects built during 100 Days of Building.",
+ja:"100日間の開発成果物をまとめたポートフォリオ。"
+}
+];
+
+let lang=localStorage.getItem("build-os-lang")||"en";
+let theme=localStorage.getItem("build-os-theme")||"dark";
+
+function toggleLang(){
+lang=lang==="en"?"ja":"en";
+localStorage.setItem("build-os-lang",lang);
+render();
+}
+
+function toggleTheme(){
+theme=theme==="dark"?"light":"dark";
+localStorage.setItem("build-os-theme",theme);
+render();
+}
+
+function render(){
+const jp=lang==="ja";
+document.documentElement.lang=lang;
+document.body.classList.toggle("light",theme==="light");
+document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f1f5f9":"#0c1421";
+document.getElementById("lang").textContent=jp?"EN":"JP";
+document.getElementById("theme").textContent=theme==="dark"?"☀":"☾";
+
+const now=new Date();
+const parts=new Intl.DateTimeFormat("en-CA",{
+timeZone:"Asia/Tokyo",
+year:"numeric",month:"2-digit",day:"2-digit"
+}).formatToParts(now);
+const part=k=>Number(parts.find(p=>p.type===k).value);
+const today=Date.UTC(part("year"),part("month")-1,part("day"));
+const start=Date.UTC(2026,10,30);
+const day=Math.max(0,Math.min(100,Math.floor((today-start)/86400000)+1));
+
+document.getElementById("day").textContent=String(day).padStart(2,"0");
+document.getElementById("count").textContent=String(projects.length).padStart(2,"0");
+document.getElementById("percent").textContent=day+"%";
+document.getElementById("fill").style.width=day+"%";
+
+document.getElementById("dayLabel").textContent=jp?"現在の日数":"Current day";
+document.getElementById("countLabel").textContent=jp?"公開済み":"Published";
+document.getElementById("progressLabel").textContent=jp?"日数進捗":"Progress";
+document.getElementById("projectsTitle").textContent=jp?"成果物一覧":"Projects";
+
+document.getElementById("projects").innerHTML=projects.map(p=>`
+<article class="card">
+<div class="top">
+<span class="day">DAY ${String(p.day).padStart(2,"0")}</span>
+<small>${p.date}</small>
+</div>
+<h3>${p.name}</h3>
+<small>${p.version}</small>
+<p>${jp?p.ja:p.en}</p>
+<div class="links">
+<a class="btn" href="${base+p.slug}/" target="_blank" rel="noopener noreferrer">${jp?"アプリを開く":"Open app"} ↗</a>
+<a class="btn" href="${repo+p.slug}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div>
+</article>
+`).join("");
+
+document.getElementById("builtWith").textContent=jp?"iPhoneとAIで開発":"Built with iPhone & AI";
+}
+
+render();
+</script>
+</body>
+</html>
