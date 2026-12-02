@@ -77,7 +77,6 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
 <button id="theme" onclick="toggleTheme()" aria-label="Change theme">☀</button>
 </div>
 </header>
-
 <section class="card">
 <small>100 DAYS OF BUILDING</small>
 <div class="stats">
@@ -88,26 +87,24 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
 <div class="bar"><div class="fill" id="fill"></div></div>
 <p style="margin-bottom:0;font-size:13px">2026.11.30 — 2027.03.09</p>
 </section>
-
 <h2 id="projectsTitle"></h2>
 <div id="projects"></div>
 
 <footer>
 <div id="builtWith"></div>
-<div>BUILD OS v1.0</div>
+<div>BUILD OS v1.0.1</div>
 <div>100 Days of Building</div>
 </footer>
 </main>
 <script>
 const base="https://masa-builds-ai.github.io/";
 const repo="https://github.com/masa-builds-ai/";
-
 const projects=[
 {
 day:1,
 date:"2026.11.30",
 name:"LIFE OS",
-version:"v1.1.1",
+version:"v1.1.3",
 slug:"life-os",
 en:"A personal operating system for daily tasks and life management.",
 ja:"毎日のタスクと生活を管理するパーソナルOS。"
@@ -125,13 +122,12 @@ ja:"サブスクリプションと毎月の固定費を一元管理。"
 day:3,
 date:"2026.12.02",
 name:"BUILD OS",
-version:"v1.0",
+version:"v1.0.1",
 slug:"build-os",
 en:"A portfolio of projects built during 100 Days of Building.",
 ja:"100日間の開発成果物をまとめたポートフォリオ。"
 }
 ];
-
 let lang=localStorage.getItem("build-os-lang")||"en";
 let theme=localStorage.getItem("build-os-theme")||"dark";
 
@@ -146,7 +142,6 @@ theme=theme==="dark"?"light":"dark";
 localStorage.setItem("build-os-theme",theme);
 render();
 }
-
 function render(){
 const jp=lang==="ja";
 document.documentElement.lang=lang;
@@ -154,7 +149,6 @@ document.body.classList.toggle("light",theme==="light");
 document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f1f5f9":"#0c1421";
 document.getElementById("lang").textContent=jp?"EN":"JP";
 document.getElementById("theme").textContent=theme==="dark"?"☀":"☾";
-
 const now=new Date();
 const parts=new Intl.DateTimeFormat("en-CA",{
 timeZone:"Asia/Tokyo",
@@ -164,17 +158,14 @@ const part=k=>Number(parts.find(p=>p.type===k).value);
 const today=Date.UTC(part("year"),part("month")-1,part("day"));
 const start=Date.UTC(2026,10,30);
 const day=Math.max(0,Math.min(100,Math.floor((today-start)/86400000)+1));
-
 document.getElementById("day").textContent=String(day).padStart(2,"0");
 document.getElementById("count").textContent=String(projects.length).padStart(2,"0");
 document.getElementById("percent").textContent=day+"%";
 document.getElementById("fill").style.width=day+"%";
-
 document.getElementById("dayLabel").textContent=jp?"現在の日数":"Current day";
 document.getElementById("countLabel").textContent=jp?"公開済み":"Published";
 document.getElementById("progressLabel").textContent=jp?"日数進捗":"Progress";
 document.getElementById("projectsTitle").textContent=jp?"成果物一覧":"Projects";
-
 document.getElementById("projects").innerHTML=projects.map(p=>`
 <article class="card">
 <div class="top">
@@ -190,7 +181,6 @@ document.getElementById("projects").innerHTML=projects.map(p=>`
 </div>
 </article>
 `).join("");
-
 document.getElementById("builtWith").textContent=jp?"iPhoneとAIで開発":"Built with iPhone & AI";
 }
 
