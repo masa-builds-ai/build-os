@@ -105,7 +105,7 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
 <div id="projects"></div>
 <footer>
 <div id="builtWith"></div>
-<div>BUILD OS v1.0.5</div>
+<div>BUILD OS v1.0.6</div>
 <div>100 Days of Building</div>
 </footer>
 </main>
@@ -139,7 +139,7 @@ track:"50/50"
 day:3,
 date:"2026.12.02",
 name:"BUILD OS",
-version:"v1.0.5",
+version:"v1.0.6",
 slug:"build-os",
 en:"My 100 Days of Building portfolio",
 ja:"100日間の開発ポートフォリオ",
@@ -216,7 +216,7 @@ document.getElementById("dayLabel").textContent=jp?"日数":"Day";
 document.getElementById("countLabel").textContent=jp?"公開済み":"Published";
 document.getElementById("progressLabel").textContent=jp?"進捗率":"Progress";
 document.getElementById("projectsTitle").textContent=jp?"成果物一覧":"Projects";
-document.getElementById("projects").innerHTML=projects.map(p=>`
+document.getElementById("projects").innerHTML=[...projects].sort((a,b)=>b.day-a.day).map(p=>`
 <article class="card">
 <div class="top">
 <span class="day">DAY ${String(p.day).padStart(2,"0")}</span>
