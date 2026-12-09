@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -46,6 +47,10 @@ text-decoration:none;
 cursor:pointer
 }
 .controls{display:flex;gap:6px}
+.controls button{
+border-radius:999px;
+white-space:nowrap
+}
 .card{
 background:var(--card);
 border:1px solid var(--line);
@@ -88,7 +93,7 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
 </div>
 <div class="controls">
 <button id="lang" onclick="toggleLang()">JP</button>
-<button id="theme" onclick="toggleTheme()" aria-label="Change theme">☀</button>
+<button id="theme" onclick="toggleTheme()">Light</button>
 </div>
 </header>
 <section class="card">
@@ -105,7 +110,7 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
 <div id="projects"></div>
 <footer>
 <div id="builtWith"></div>
-<div>BUILD OS v1.0.9</div>
+<div>BUILD OS v1.0.10</div>
 <div>100 Days of Building</div>
 </footer>
 </main>
@@ -139,7 +144,7 @@ track:"50/50"
 day:3,
 date:"2026.12.02",
 name:"BUILD OS",
-version:"v1.0.9",
+version:"v1.0.10",
 slug:"build-os",
 en:"My 100 Days of Building portfolio",
 ja:"100日間の開発ポートフォリオ",
@@ -187,8 +192,8 @@ version:"v1.1.0",
 slug:"split-os",
 en:"Expense splitting and settlement management",
 ja:"割り勘・立替精算管理",
-artist:"",
-track:""
+artist:"Shay",
+track:"Alive (feat. Analog MP3 & Common Birds)"
 },
 {
 day:8,
@@ -198,8 +203,19 @@ version:"v1.0.1",
 slug:"shift-os",
 en:"Work shift, working hours, and earnings management",
 ja:"勤務シフト・実働時間・給与管理",
-artist:"",
-track:""
+artist:"Men I Trust",
+track:"Tailwhip"
+},
+{
+day:9,
+date:"2026.12.08",
+name:"PHRASE OS",
+version:"v1.1.2",
+slug:"phrase-os",
+en:"AI-powered multilingual translation and phrase learning",
+ja:"AIによる多言語翻訳・フレーズ学習",
+artist:"Bluegirl",
+track:"Look At All The Happy People"
 }
 ];
 let lang=localStorage.getItem("build-os-lang")||"en";
@@ -220,7 +236,7 @@ document.documentElement.lang=lang;
 document.body.classList.toggle("light",theme==="light");
 document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f1f5f9":"#0c1421";
 document.getElementById("lang").textContent=jp?"EN":"JP";
-document.getElementById("theme").textContent=theme==="dark"?"☀":"☾";
+document.getElementById("theme").textContent=theme==="dark"?(jp?"ライト":"Light"):(jp?"ダーク":"Dark");
 const now=new Date();
 const parts=new Intl.DateTimeFormat("en-CA",{
 timeZone:"Asia/Tokyo",
