@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,25 +8,25 @@
 <style>
 *{box-sizing:border-box}
 :root{
---bg:#0c1421;
---card:#162235;
---text:#eef4ff;
---sub:#a9b8ce;
---line:#2c3c52;
---accent:#60a5fa
+  --bg:#0c1421;
+  --card:#162235;
+  --text:#eef4ff;
+  --sub:#a9b8ce;
+  --line:#2c3c52;
+  --accent:#60a5fa
 }
 body.light{
---bg:#f1f5f9;
---card:#fff;
---text:#172033;
---sub:#526176;
---line:#dbe3ec;
---accent:#2563eb
+  --bg:#f1f5f9;
+  --card:#fff;
+  --text:#172033;
+  --sub:#526176;
+  --line:#dbe3ec;
+  --accent:#2563eb
 }
 body{
-margin:0;background:var(--bg);
-color:var(--text);
-font:16px system-ui,sans-serif
+  margin:0;background:var(--bg);
+  color:var(--text);
+  font:16px system-ui,sans-serif
 }
 main{max-width:600px;margin:auto;padding:24px 16px 40px}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -37,32 +36,32 @@ h3{font-size:21px;margin:10px 0}
 p,small{color:var(--sub)}
 p{line-height:1.6}
 .version{
-font-size:11px;
-color:var(--sub);
-margin-top:5px;
-text-align:left
+  font-size:11px;
+  color:var(--sub);
+  margin-top:5px;
+  text-align:left
 }
 button,a.btn{
-background:var(--card);
-color:var(--text);
-border:1px solid var(--line);
-border-radius:9px;
-padding:10px 12px;
-font:inherit;
-text-decoration:none;
-cursor:pointer
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:10px 12px;
+  font:inherit;
+  text-decoration:none;
+  cursor:pointer
 }
 .controls{display:flex;gap:6px}
 .controls button{
-border-radius:999px;
-white-space:nowrap
+  border-radius:999px;
+  white-space:nowrap
 }
 .card{
-background:var(--card);
-border:1px solid var(--line);
-border-radius:16px;
-padding:18px;
-margin:14px 0
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  margin:14px 0
 }
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
 .num{font-size:30px;font-weight:750}
@@ -73,19 +72,19 @@ margin:14px 0
 .day{color:var(--accent);font-weight:700;letter-spacing:1px}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .music{
-border-top:1px solid var(--line);
-padding-top:12px;
-margin-top:14px;
-font-size:14px;
-line-height:1.6
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  margin-top:14px;
+  font-size:14px;
+  line-height:1.6
 }
 .music-label{
-font-size:12px;
-color:var(--sub);
-margin-bottom:4px
+  font-size:12px;
+  color:var(--sub);
+  margin-bottom:4px
 }
 .music-track{
-color:var(--text)
+  color:var(--text)
 }
 footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-height:1.8}
 </style>
@@ -93,239 +92,261 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
 <body>
 <main>
 <header>
-<div>
-<h1>BUILD OS</h1>
-<small>Build. Learn. Repeat.</small>
-<div class="version">v1.0.16</div>
-</div>
-<div class="controls">
-<button id="lang" onclick="toggleLang()">JP</button>
-<button id="theme" onclick="toggleTheme()">Light</button>
-</div>
+  <div>
+    <h1>BUILD OS</h1>
+    <small>Build. Learn. Repeat.</small>
+    <div class="version">v1.0.17</div>
+  </div>
+  <div class="controls">
+    <button id="lang" onclick="toggleLang()">JP</button>
+    <button id="theme" onclick="toggleTheme()">Light</button>
+  </div>
 </header>
 <section class="card">
-<small>100 DAYS OF BUILDING</small>
-<div class="stats">
-<div><div class="num" id="day"></div><div class="label" id="dayLabel"></div></div>
-<div><div class="num" id="count"></div><div class="label" id="countLabel"></div></div>
-<div><div class="num" id="percent"></div><div class="label" id="progressLabel"></div></div>
-</div>
-<div class="bar"><div class="fill" id="fill"></div></div>
-<p style="margin-bottom:0;font-size:13px">2026.11.30 — 2027.03.09</p>
+  <small>100 DAYS OF BUILDING</small>
+  <div class="stats">
+    <div><div class="num" id="day"></div><div class="label" id="dayLabel"></div></div>
+    <div><div class="num" id="count"></div><div class="label" id="countLabel"></div></div>
+    <div><div class="num" id="percent"></div><div class="label" id="progressLabel"></div></div>
+  </div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <p style="margin-bottom:0;font-size:13px">2026.11.30 — 2027.03.09</p>
 </section>
 <h2 id="projectsTitle"></h2>
 <div id="projects"></div>
 <footer>
-<div id="builtWith"></div>
-<div>100 Days of Building</div>
+  <div id="builtWith"></div>
+  <div>100 Days of Building</div>
 </footer>
 </main>
 <script>
 const base="https://masa-builds-ai.github.io/";
 const repo="https://github.com/masa-builds-ai/";
 const projects=[
-{
-day:1,
-date:"2026.11.30",
-name:"LIFE OS",
-version:"v1.1.4",
-slug:"life-os",
-en:"Personal task and life management",
-ja:"日常生活・タスク管理",
-artist:"THE NOVEMBERS",
-track:"Flower of life"
-},
-{
-day:2,
-date:"2026.12.01",
-name:"SUBSCRIPTION OS",
-version:"v1.0.3",
-slug:"subscription-os",
-en:"Subscription and recurring expense management",
-ja:"サブスクリプション・固定費管理",
-artist:"SOFY",
-track:"50/50"
-},
-{
-day:3,
-date:"2026.12.02",
-name:"BUILD OS",
-version:"v1.0.16",
-slug:"build-os",
-en:"My 100 Days of Building portfolio",
-ja:"100日間の開発ポートフォリオ",
-artist:"Oxis, torr",
-track:"Long Sardine (Flip)"
-},
-{
-day:4,
-date:"2026.12.03",
-name:"TRAVEL OS",
-version:"v1.1.3",
-slug:"travel-os",
-en:"Travel planning, packing lists, and budget management",
-ja:"旅行計画・持ち物リスト・予算管理",
-artist:"After",
-track:"Outbound"
-},
-{
-day:5,
-date:"2026.12.04",
-name:"TIME OS",
-version:"v1.1.0",
-slug:"time-os",
-en:"World clock and time zone converter",
-ja:"世界時計・時差計算",
-artist:"ear",
-track:"Real Life"
-},
-{
-day:6,
-date:"2026.12.05",
-name:"CAREER OS",
-version:"v1.0.1",
-slug:"career-os",
-en:"Job application tracking and career management",
-ja:"求人応募・選考状況・転職活動管理",
-artist:"Chloe Slater",
-track:"24 Hours"
-},
-{
-day:7,
-date:"2026.12.06",
-name:"SPLIT OS",
-version:"v1.1.0",
-slug:"split-os",
-en:"Expense splitting and settlement management",
-ja:"割り勘・立替精算管理",
-artist:"Shay",
-track:"Alive (feat. Analog MP3 & Common Birds)"
-},
-{
-day:8,
-date:"2026.12.07",
-name:"SHIFT OS",
-version:"v1.0.1",
-slug:"shift-os",
-en:"Work shift, working hours, and earnings management",
-ja:"勤務シフト・実働時間・給与管理",
-artist:"Men I Trust",
-track:"Tailwhip"
-},
-{
-day:9,
-date:"2026.12.08",
-name:"PHRASE OS",
-version:"v1.1.3",
-slug:"phrase-os",
-en:"AI-powered multilingual translation and phrase learning",
-ja:"AIによる多言語翻訳・フレーズ学習",
-artist:"Bluegirl",
-track:"Look At All The Happy People"
-},
-{
-day:10,
-date:"2026.12.09",
-name:"FOCUS OS",
-version:"v1.0.6",
-slug:"focus-os",
-en:"Customizable focus timer and productivity tracking",
-ja:"カスタマイズ可能な集中タイマー・集中時間管理",
-artist:"Mel Denisse",
-track:"aiming alone"
-},
-{
-day:11,
-date:"2026.12.10",
-name:"HABIT OS",
-version:"v1.0.0",
-slug:"habit-os",
-en:"Habit tracking and building self-efficacy through small daily wins",
-ja:"習慣管理・小さな達成を通じた自己効力感の向上",
-artist:"Tame Impala",
-track:"On Track"
-},
-{
-day:12,
-date:"2026.12.11",
-name:"MONEY OS",
-version:"v1.0.1",
-slug:"money-os",
-en:"Privacy-first income, expense, and personal finance tracking",
-ja:"プライバシーを重視した収入・支出・家計管理",
-artist:"Worry Club",
-track:"Money"
-},
-{
-day:13,
-date:"2026.12.12",
-name:"READING OS",
-version:"v1.0.1",
-slug:"reading-os",
-en:"Reading progress tracking, notes, insights, and next actions",
-ja:"読書進捗管理・読書メモ・学び・次の行動",
-artist:"Tycho",
-track:"A Walk"
-}
+  {
+    day:1,
+    date:"2026.11.30",
+    name:"LIFE OS",
+    version:"v1.1.4",
+    slug:"life-os",
+    en:"Personal task and life management",
+    ja:"日常生活・タスク管理",
+    artist:"THE NOVEMBERS",
+    track:"Flower of life"
+  },
+  {
+    day:2,
+    date:"2026.12.01",
+    name:"SUBSCRIPTION OS",
+    version:"v1.0.3",
+    slug:"subscription-os",
+    en:"Subscription and recurring expense management",
+    ja:"サブスクリプション・固定費管理",
+    artist:"SOFY",
+    track:"50/50"
+  },
+  {
+    day:3,
+    date:"2026.12.02",
+    name:"BUILD OS",
+    version:"v1.0.17",
+    slug:"build-os",
+    en:"My 100 Days of Building portfolio",
+    ja:"100日間の開発ポートフォリオ",
+    artist:"Oxis, torr",
+    track:"Long Sardine (Flip)"
+  },
+  {
+    day:4,
+    date:"2026.12.03",
+    name:"TRAVEL OS",
+    version:"v1.1.3",
+    slug:"travel-os",
+    en:"Travel planning, packing lists, and budget management",
+    ja:"旅行計画・持ち物リスト・予算管理",
+    artist:"After",
+    track:"Outbound"
+  },
+  {
+    day:5,
+    date:"2026.12.04",
+    name:"TIME OS",
+    version:"v1.1.0",
+    slug:"time-os",
+    en:"World clock and time zone converter",
+    ja:"世界時計・時差計算",
+    artist:"ear",
+    track:"Real Life"
+  },
+  {
+    day:6,
+    date:"2026.12.05",
+    name:"CAREER OS",
+    version:"v1.0.1",
+    slug:"career-os",
+    en:"Job application tracking and career management",
+    ja:"求人応募・選考状況・転職活動管理",
+    artist:"Chloe Slater",
+    track:"24 Hours"
+  },
+  {
+    day:7,
+    date:"2026.12.06",
+    name:"SPLIT OS",
+    version:"v1.1.0",
+    slug:"split-os",
+    en:"Expense splitting and settlement management",
+    ja:"割り勘・立替精算管理",
+    artist:"Shay",
+    track:"Alive (feat. Analog MP3 & Common Birds)"
+  },
+  {
+    day:8,
+    date:"2026.12.07",
+    name:"SHIFT OS",
+    version:"v1.0.1",
+    slug:"shift-os",
+    en:"Work shift, working hours, and earnings management",
+    ja:"勤務シフト・実働時間・給与管理",
+    artist:"Men I Trust",
+    track:"Tailwhip"
+  },
+  {
+    day:9,
+    date:"2026.12.08",
+    name:"PHRASE OS",
+    version:"v1.1.3",
+    slug:"phrase-os",
+    en:"AI-powered multilingual translation and phrase learning",
+    ja:"AIによる多言語翻訳・フレーズ学習",
+    artist:"Bluegirl",
+    track:"Look At All The Happy People"
+  },
+  {
+    day:10,
+    date:"2026.12.09",
+    name:"FOCUS OS",
+    version:"v1.0.6",
+    slug:"focus-os",
+    en:"Customizable focus timer and productivity tracking",
+    ja:"カスタマイズ可能な集中タイマー・集中時間管理",
+    artist:"Mel Denisse",
+    track:"aiming alone"
+  },
+  {
+    day:11,
+    date:"2026.12.10",
+    name:"HABIT OS",
+    version:"v1.0.0",
+    slug:"habit-os",
+    en:"Habit tracking and building self-efficacy through small daily wins",
+    ja:"習慣管理・小さな達成を通じた自己効力感の向上",
+    artist:"Tame Impala",
+    track:"On Track"
+  },
+  {
+    day:12,
+    date:"2026.12.11",
+    name:"MONEY OS",
+    version:"v1.0.1",
+    slug:"money-os",
+    en:"Privacy-first income, expense, and personal finance tracking",
+    ja:"プライバシーを重視した収入・支出・家計管理",
+    artist:"Worry Club",
+    track:"Money"
+  },
+  {
+    day:13,
+    date:"2026.12.12",
+    name:"READING OS",
+    version:"v1.0.1",
+    slug:"reading-os",
+    en:"Reading progress tracking, notes, insights, and next actions",
+    ja:"読書進捗管理・読書メモ・学び・次の行動",
+    artist:"Tycho",
+    track:"A Walk"
+  },
+  {
+    day:14,
+    date:"2026.12.13",
+    name:"INSIGHT OS",
+    version:"v1.0.2",
+    slug:"insight-os",
+    en:"Personal knowledge management, daily insights, and learning in action",
+    ja:"個人知識管理・日々の気づき・学びの実践",
+    artist:"miaw",
+    track:"moving in"
+  }
 ];
+
 let lang=localStorage.getItem("build-os-lang")||"en";
 let theme=localStorage.getItem("build-os-theme")||"dark";
+
 function toggleLang(){
-lang=lang==="en"?"ja":"en";
-localStorage.setItem("build-os-lang",lang);
-render();
+  lang=lang==="en"?"ja":"en";
+  localStorage.setItem("build-os-lang",lang);
+  render();
 }
+
 function toggleTheme(){
-theme=theme==="dark"?"light":"dark";
-localStorage.setItem("build-os-theme",theme);
-render();
+  theme=theme==="dark"?"light":"dark";
+  localStorage.setItem("build-os-theme",theme);
+  render();
 }
+
 function render(){
-const jp=lang==="ja";
-document.documentElement.lang=lang;
-document.body.classList.toggle("light",theme==="light");
-document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f1f5f9":"#0c1421";
-document.getElementById("lang").textContent=jp?"EN":"JP";
-document.getElementById("theme").textContent=theme==="dark"?(jp?"ライト":"Light"):(jp?"ダーク":"Dark");
-const now=new Date();
-const parts=new Intl.DateTimeFormat("en-CA",{
-timeZone:"Asia/Tokyo",
-year:"numeric",month:"2-digit",day:"2-digit"
-}).formatToParts(now);
-const part=k=>Number(parts.find(p=>p.type===k).value);
-const today=Date.UTC(part("year"),part("month")-1,part("day"));
-const start=Date.UTC(2026,10,30);
-const day=Math.max(0,Math.min(100,Math.floor((today-start)/86400000)+1));
-document.getElementById("day").textContent=String(day).padStart(2,"0");
-document.getElementById("count").textContent=String(projects.length).padStart(2,"0");
-document.getElementById("percent").textContent=day+"%";
-document.getElementById("fill").style.width=day+"%";
-document.getElementById("dayLabel").textContent=jp?"日数":"Day";
-document.getElementById("countLabel").textContent=jp?"公開済み":"Published";
-document.getElementById("progressLabel").textContent=jp?"進捗率":"Progress";
-document.getElementById("projectsTitle").textContent=jp?"成果物一覧":"Projects";
-document.getElementById("projects").innerHTML=[...projects].sort((a,b)=>b.day-a.day).map(p=>`
-<article class="card">
-<div class="top">
-<span class="day">DAY ${String(p.day).padStart(2,"0")}</span>
-<small>${p.date}</small>
-</div>
-<h3>${p.name}</h3>
-<small>${p.version}</small>
-<p>${jp?p.ja:p.en}</p>
-${p.artist&&p.track?`
-<div class="music">
-<div class="music-label">${jp?"Instagram投稿BGM":"Instagram BGM"}</div>
-<div class="music-track">${p.artist} — ${p.track}</div>
-</div>`:""}
-<div class="links">
-<a class="btn" href="${base+p.slug}/" target="_blank" rel="noopener noreferrer">${jp?"アプリを開く":"Open App"} ↗</a>
-<a class="btn" href="${repo+p.slug}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-</div>
-</article>
-`).join("");
-document.getElementById("builtWith").textContent=jp?"iPhoneとAIで開発":"Built with iPhone & AI";
+  const jp=lang==="ja";
+  document.documentElement.lang=lang;
+  document.body.classList.toggle("light",theme==="light");
+  document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f1f5f9":"#0c1421";
+  document.getElementById("lang").textContent=jp?"EN":"JP";
+  document.getElementById("theme").textContent=theme==="dark"?(jp?"ライト":"Light"):(jp?"ダーク":"Dark");
+
+  const now=new Date();
+  const parts=new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Asia/Tokyo",
+    year:"numeric",month:"2-digit",day:"2-digit"
+  }).formatToParts(now);
+
+  const part=k=>Number(parts.find(p=>p.type===k).value);
+  const today=Date.UTC(part("year"),part("month")-1,part("day"));
+  const start=Date.UTC(2026,10,30);
+  const day=Math.max(0,Math.min(100,Math.floor((today-start)/86400000)+1));
+
+  document.getElementById("day").textContent=String(day).padStart(2,"0");
+  document.getElementById("count").textContent=String(projects.length).padStart(2,"0");
+  document.getElementById("percent").textContent=day+"%";
+  document.getElementById("fill").style.width=day+"%";
+
+  document.getElementById("dayLabel").textContent=jp?"日数":"Day";
+  document.getElementById("countLabel").textContent=jp?"公開済み":"Published";
+  document.getElementById("progressLabel").textContent=jp?"進捗率":"Progress";
+  document.getElementById("projectsTitle").textContent=jp?"成果物一覧":"Projects";
+
+  document.getElementById("projects").innerHTML=[...projects].sort((a,b)=>b.day-a.day).map(p=>`
+    <article class="card">
+      <div class="top">
+        <span class="day">DAY ${String(p.day).padStart(2,"0")}</span>
+        <small>${p.date}</small>
+      </div>
+      <h3>${p.name}</h3>
+      <small>${p.version}</small>
+      <p>${jp?p.ja:p.en}</p>
+      ${p.artist&&p.track?`
+        <div class="music">
+          <div class="music-label">${jp?"Instagram投稿BGM":"Instagram BGM"}</div>
+          <div class="music-track">${p.artist} — ${p.track}</div>
+        </div>`:""}
+      <div class="links">
+        <a class="btn" href="${base+p.slug}/" target="_blank" rel="noopener noreferrer">${jp?"アプリを開く":"Open App"} ↗</a>
+        <a class="btn" href="${repo+p.slug}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("builtWith").textContent=jp?"iPhoneとAIで開発":"Built with iPhone & AI";
 }
+
 render();
 </script>
 </body>
