@@ -95,7 +95,7 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
   <div>
     <h1>BUILD OS</h1>
     <small>Build. Learn. Repeat.</small>
-    <div class="version">v1.0.22</div>
+    <div class="version">v1.0.23</div>
   </div>
   <div class="controls">
     <button id="lang" onclick="toggleLang()">JP</button>
@@ -149,7 +149,7 @@ const projects=[
     day:3,
     date:"2026.12.02",
     name:"BUILD OS",
-    version:"v1.0.22",
+    version:"v1.0.23",
     slug:"build-os",
     en:"My 100 Days of Building portfolio",
     ja:"100日間の開発ポートフォリオ",
@@ -353,9 +353,19 @@ const projects=[
     ja:"準備・持ち物チェックと天気に応じた持ち物提案",
     artist:"Ulrich Schnauss",
     track:"Passing By (2019 remaster)"
+  },
+  {
+    day:22,
+    date:"2026.12.21",
+    name:"DEADLINE OS",
+    version:"v1.0.1",
+    slug:"deadline-os",
+    en:"Deadline tracking with personal target dates and countdowns",
+    ja:"締切管理・自主期限・カウントダウン",
+    artist:"A Beacon School",
+    track:"It's Late"
   }
 ];
-
 let lang=localStorage.getItem("build-os-lang")||"en";
 let theme=localStorage.getItem("build-os-theme")||"dark";
 
@@ -370,7 +380,6 @@ function toggleTheme(){
   localStorage.setItem("build-os-theme",theme);
   render();
 }
-
 function render(){
   const jp=lang==="ja";
   document.documentElement.lang=lang;
@@ -378,7 +387,6 @@ function render(){
   document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f1f5f9":"#0c1421";
   document.getElementById("lang").textContent=jp?"EN":"JP";
   document.getElementById("theme").textContent=theme==="dark"?(jp?"ライト":"Light"):(jp?"ダーク":"Dark");
-
   const now=new Date();
   const parts=new Intl.DateTimeFormat("en-CA",{
     timeZone:"Asia/Tokyo",
@@ -389,17 +397,14 @@ function render(){
   const today=Date.UTC(part("year"),part("month")-1,part("day"));
   const start=Date.UTC(2026,10,30);
   const day=Math.max(0,Math.min(100,Math.floor((today-start)/86400000)+1));
-
   document.getElementById("day").textContent=String(day).padStart(2,"0");
   document.getElementById("count").textContent=String(projects.length).padStart(2,"0");
   document.getElementById("percent").textContent=day+"%";
   document.getElementById("fill").style.width=day+"%";
-
   document.getElementById("dayLabel").textContent=jp?"日数":"Day";
   document.getElementById("countLabel").textContent=jp?"公開済み":"Published";
   document.getElementById("progressLabel").textContent=jp?"進捗率":"Progress";
   document.getElementById("projectsTitle").textContent=jp?"成果物一覧":"Projects";
-
   document.getElementById("projects").innerHTML=[...projects].sort((a,b)=>b.day-a.day).map(p=>`
     <article class="card">
       <div class="top">
@@ -420,7 +425,6 @@ function render(){
       </div>
     </article>
   `).join("");
-
   document.getElementById("builtWith").textContent=jp?"iPhoneとAIで開発":"Built with iPhone & AI";
 }
 
