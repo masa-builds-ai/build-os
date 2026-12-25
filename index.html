@@ -86,6 +86,9 @@ button,a.btn{
 .music-track{
   color:var(--text)
 }
+.ranges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 14px}
+.ranges button{padding:10px 2px;font-size:12px;white-space:nowrap;min-height:44px}
+.ranges button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
 footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-height:1.8}
 </style>
 </head>
@@ -95,7 +98,7 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
   <div>
     <h1>BUILD OS</h1>
     <small>Build. Learn. Repeat.</small>
-    <div class="version">v1.0.26</div>
+    <div class="version">v1.0.27</div>
   </div>
   <div class="controls">
     <button id="lang" onclick="toggleLang()">JP</button>
@@ -113,6 +116,7 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
   <p style="margin-bottom:0;font-size:13px">2026.11.30 — 2027.03.09</p>
 </section>
 <h2 id="projectsTitle"></h2>
+<div id="ranges" class="ranges" role="group"></div>
 <div id="projects"></div>
 <footer>
   <div id="builtWith"></div>
@@ -149,7 +153,7 @@ const projects=[
     day:3,
     date:"2026.12.02",
     name:"BUILD OS",
-    version:"v1.0.26",
+    version:"v1.0.27",
     slug:"build-os",
     en:"My 100 Days of Building portfolio",
     ja:"100日間の開発ポートフォリオ",
@@ -397,6 +401,17 @@ const projects=[
     ja:"パーティーの計画・参加者管理・持ち寄り品の準備状況管理",
     artist:"Low",
     track:"Just Like Christmas"
+  },
+  {
+    day:26,
+    date:"2026.12.25",
+    name:"WISH OS",
+    version:"v1.0.2",
+    slug:"wish-os",
+    en:"Wish list management, goal planning, and fulfillment tracking",
+    ja:"ウィッシュリスト管理・目標計画・達成状況の管理",
+    artist:"坂本龍一",
+    track:"Merry Christmas Mr.Lawrence (M-34)"
   }
 ];
 let lang=localStorage.getItem("build-os-lang")||"en";
@@ -411,6 +426,11 @@ function toggleLang(){
 function toggleTheme(){
   theme=theme==="dark"?"light":"dark";
   localStorage.setItem("build-os-theme",theme);
+  render();
+}
+let selectedRange=null;
+function selectRange(index){
+  selectedRange=index;
   render();
 }
 function render(){
@@ -438,7 +458,12 @@ function render(){
   document.getElementById("countLabel").textContent=jp?"公開済み":"Published";
   document.getElementById("progressLabel").textContent=jp?"進捗率":"Progress";
   document.getElementById("projectsTitle").textContent=jp?"成果物一覧":"Projects";
-  document.getElementById("projects").innerHTML=[...projects].sort((a,b)=>b.day-a.day).map(p=>`
+  if(selectedRange===null) selectedRange=Math.min(4,Math.floor((Math.max(1,day)-1)/20));
+  const ranges=document.getElementById("ranges");
+  ranges.setAttribute("aria-label",jp?"DAY範囲":"Day range");
+  ranges.innerHTML=Array.from({length:5},(_,i)=>`<button type="button" aria-pressed="${i===selectedRange}" onclick="selectRange(${i})">${i*20+1}-${i*20+20}</button>`).join("");
+  const visible=projects.filter(p=>p.day>selectedRange*20&&p.day<=(selectedRange+1)*20).sort((a,b)=>b.day-a.day);
+  document.getElementById("projects").innerHTML=visible.length?visible.map(p=>`
     <article class="card">
       <div class="top">
         <span class="day">DAY ${String(p.day).padStart(2,"0")}</span>
@@ -457,7 +482,7 @@ function render(){
         <a class="btn" href="${repo+p.slug}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </article>
-  `).join("");
+  `).join(""):`<div class="card"><p>${jp?"この範囲にはまだ成果物がありません。":"No projects in this range yet."}</p></div>`;
   document.getElementById("builtWith").textContent=jp?"iPhoneとAIで開発":"Built with iPhone & AI";
 }
 
