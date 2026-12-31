@@ -98,7 +98,7 @@ footer{text-align:center;margin-top:32px;color:var(--sub);font-size:13px;line-he
   <div>
     <h1>BUILD OS</h1>
     <small>Build. Learn. Repeat.</small>
-    <div class="version">v1.0.30</div>
+    <div class="version">v1.0.31</div>
   </div>
   <div class="controls">
     <button id="lang" onclick="toggleLang()">JP</button>
@@ -153,7 +153,7 @@ const projects=[
     day:3,
     date:"2026.12.02",
     name:"BUILD OS",
-    version:"v1.0.30",
+    version:"v1.0.31",
     slug:"build-os",
     en:"My 100 Days of Building portfolio",
     ja:"100日間の開発ポートフォリオ",
@@ -445,6 +445,17 @@ const projects=[
     ja:"候補の比較・重要度に基づく評価・意思決定の記録",
     artist:"The Ransom Collective",
     track:"Settled"
+  },
+  {
+    day:30,
+    date:"2026.12.29",
+    name:"CONVERT OS",
+    version:"v1.0.4",
+    slug:"convert-os",
+    en:"Currency and unit conversion with multilingual search",
+    ja:"通貨・単位換算と多言語検索",
+    artist:"Porter Robinson",
+    track:"Flicker"
   }
 ];
 let lang=localStorage.getItem("build-os-lang")||"en";
